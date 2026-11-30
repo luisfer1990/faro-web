@@ -3,7 +3,7 @@
 const publicLinks = {
   store: "",
   direct: "",
-  privacy: ""
+  privacy: "https://luisfer1990.github.io/faro-web/privacy-policy.html"
 };
 
 const modules = {
