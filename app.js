@@ -26,10 +26,13 @@ const modules = {
   captura: {
     number: "03 / 08",
     title: "De la pantalla a una idea útil.",
-    description: "Recorta, extrae texto con OCR local y graba la pantalla con controles flotantes.",
-    points: ["Lectura de QR y cuentagotas de color", "Captura y grabación sin salir de tu flujo"],
+    description: "Recorta, extrae texto con OCR local, traduce en tu equipo y graba la pantalla con controles flotantes.",
+    points: [
+      "Traducción en el equipo (español-inglés incluido; portugués, francés, alemán e italiano descargables) y DeepL o Microsoft con clave propia",
+      "Lectura de QR, cuentagotas de color y grabación sin salir de tu flujo"
+    ],
     image: "img/modulo-captura.png",
-    alt: "Herramientas de captura y OCR de Faro"
+    alt: "Herramientas de captura, OCR y traducción de Faro"
   },
   enfoque: {
     number: "04 / 08",
@@ -67,7 +70,7 @@ const modules = {
     number: "08 / 08",
     title: "Tu equipo, a simple vista.",
     description: "Consulta avisos de Windows, el estado del equipo y los controles que sueles necesitar durante el día.",
-    points: ["Centro de notificaciones y monitor de CPU/RAM", "Audio, brillo, energía y clima local"],
+    points: ["Centro de notificaciones y monitor de CPU, RAM, red y disco", "Audio, Wi-Fi, Bluetooth, energía y clima local"],
     image: "img/modulo-sistema.png",
     alt: "Panel de sistema de Faro"
   }
