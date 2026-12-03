@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacidad de la red local · Faro Pro · FerchoLabs</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --pill: #e0f2fe;
+      --pill-fg: #0369a1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #38bdf8;
+        --pill: #082f49;
+        --pill-fg: #7dd3fc;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    nav a {
+      display: inline-block;
+      background: var(--pill);
+      color: var(--pill-fg);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+    }
+    h1 { margin: 0; font-size: 1.75rem; }
+    h2 { margin-top: 1.75rem; font-size: 1.2rem; }
+    p, li { color: var(--fg); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 0.25rem 0 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg); }
+    code {
+      background: var(--bg);
+      padding: 0.15rem 0.35rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Faro Pro · Privacidad de la red local</h1>
+        <p class="meta">Luis Mayorga (FerchoLabs) · Última actualización: 3 de diciembre de 2026</p>
+      </div>
+      <nav aria-label="Idioma">
+        <a href="#es">Español</a>
+        <a href="#en">English</a>
+      </nav>
+    </header>
+
+    <section id="es">
+      <h2>Mensajes en la misma red (solo Faro Pro)</h2>
+      <p>Es opcional y viene <strong>apagado</strong>. Se activa en <em>Ajustes › Mensajes</em> con «Hablar con mis contactos en la misma red». Sirve para que tú y tus contactos sigáis hablando dentro de la misma Wi-Fi o red de cable, aunque falle Internet. No hay modos, anfitrión, códigos ni puerto que configurar.</p>
+      <p><strong>Cuándo usa la red.</strong> Solo con Mensajes encendido, el interruptor activado y una red que Windows tenga como <strong>privada</strong> o de <strong>dominio</strong> (empresa). En una red pública, desconocida o sin red, Faro no abre nada para esta función. Usa un solo adaptador (Wi-Fi o cable, no VPN ni adaptadores virtuales). Al apagar el interruptor o cerrar Faro se cierra todo. La primera vez, Windows puede preguntarte si permites a Faro usar las redes privadas.</p>
+      <p><strong>Qué abre en tu equipo.</strong></p>
+      <ul>
+      <li>Un puerto TCP en la dirección de ese adaptador (el 47653 o, si está ocupado, otro al azar). Solo atiende a equipos de la misma subred privada.</li>
+      <li>El puerto UDP 47654 para oír los avisos de otros equipos. Este puerto escucha en <strong>todos los adaptadores</strong> del equipo, pero Faro descarta lo que no venga de la subred privada elegida.</li>
+      </ul>
+      <p><strong>Qué anuncia.</strong> Mientras está activo, Faro envía a la red local un aviso breve (al conectarse y después cada 30 segundos) con una etiqueta que <strong>cambia cada 15 minutos</strong> y el número de puerto. También contesta directamente a un contacto al que oye. El aviso <strong>no lleva</strong> tu nombre, tu PIN ni ninguna clave.</p>
+      <p><strong>Quién puede saber que estás ahí.</strong></p>
+      <ul>
+      <li><strong>Quien tenga tu PIN puede saber si estás en su misma red</strong>, aunque ya lo hayas borrado de tus contactos o nunca lo hayas verificado. Si intenta conectarse, también puede obtener tu clave pública de firma, pero Faro no le acepta. Para cortarlo, cambia tu PIN (<em>Ajustes › Mensajes › Mi PIN › Regenerar</em>). Después tendrás que volver a invitar a tus contactos.</li>
+      <li>Cualquiera en la red puede ver que tu equipo envía estos avisos, además de tu dirección IP y la dirección física del adaptador, como con cualquier equipo conectado. Sin tu PIN no puede relacionar la etiqueta contigo.</li>
+      </ul>
+      <p><strong>Quién puede conectar.</strong> Solo tus <strong>contactos verificados</strong>: los que añadiste por invitación y cuya clave tiene Faro guardada. Antes de intercambiar nada, los dos equipos comprueban con esas claves que el otro es quien dice ser. Los contactos añadidos solo con el PIN siguen hablando contigo únicamente por Internet.</p>
+      <p><strong>Cifrado.</strong> La conexión entre los dos equipos va cifrada, con claves nuevas en cada sesión. Los mensajes van además cifrados y firmados de punta a punta, igual que por Internet. Quien vigile la red puede ver direcciones IP, puertos, horarios y tamaños, pero no quiénes sois en Faro ni lo que escribís.</p>
+      <p><strong>Qué sabe de ti un contacto conectado.</strong> Tu dirección IP en la red local y que estás conectado. Para saber qué conversaciones entregarte, los dos equipos intercambian identificadores ocultos de sus conversaciones: puede saber cuántas escuchas, pero solo reconocer las que él también conoce. Faro no reenvía mensajes a terceros.</p>
+      <p><strong>Internet sigue funcionando.</strong> Activar esta opción no desactiva el servidor de Internet: cuando hay conexión, cada mensaje sale por Internet <strong>y</strong> por la red local, y se guarda una sola vez. Lo que viaja directamente por la red local no pasa por servidores de FerchoLabs ni de terceros.</p>
+      <p><strong>Qué se guarda.</strong> En tu equipo solo se guarda si activaste la opción y si ya viste la oferta y el aviso del firewall. Los equipos oídos y los datos de las conexiones quedan en memoria y se pierden al apagar la opción o cerrar Faro. No se escriben en registros ni se envían a ningún servicio. Los mensajes se conservan como los demás de Mensajes.</p>
+      <p>Consultas: <a href="mailto:fercholabs@outlook.com">fercholabs@outlook.com</a>.</p>
+    </section>
+
+    <hr />
+
+    <section id="en" lang="en">
+      <p class="meta">Luis Mayorga (FerchoLabs) · Last updated: December 3, 2026</p>
+      <h2>Messages on the same network (Faro Pro only)</h2>
+      <p>Optional and <strong>off by default</strong>. Turn it on in <em>Settings › Messages</em> with “Talk to my contacts on the same network”. It lets you and your contacts keep talking over the same Wi-Fi or cable network even if the internet goes down. There are no modes, no host, no codes and no port to configure.</p>
+      <p><strong>When it uses the network.</strong> Only with Messages on, the switch on, and a network that Windows marks as <strong>private</strong> or <strong>domain</strong> (work). On a public or unknown network, or with no network, Faro opens nothing for this feature. It uses a single adapter (Wi-Fi or cable, never a VPN or virtual adapter). Turning the switch off or closing Faro closes everything. The first time, Windows may ask whether Faro can use private networks.</p>
+      <p><strong>What it opens on your computer.</strong></p>
+      <ul>
+      <li>A TCP port on that adapter’s address (47653 or, if taken, a random one). It only serves devices on the same private subnet.</li>
+      <li>UDP port 47654, to hear other devices’ announcements. This port listens on <strong>all adapters</strong>, but Faro discards anything that does not come from the chosen private subnet.</li>
+      </ul>
+      <p><strong>What it announces.</strong> While active, Faro sends your local network a short announcement (on connecting, then every 30 seconds) with a tag that <strong>changes every 15 minutes</strong> and the port number. It also replies directly to a contact it hears. The announcement does <strong>not</strong> include your name, your PIN or any key.</p>
+      <p><strong>Who can tell you are there.</strong></p>
+      <ul>
+      <li><strong>Anyone who has your PIN can tell whether you are on their network</strong>, even if you have removed them from your contacts or never verified them. If they try to connect, they can also obtain your public signing key, but Faro does not accept them. To stop this, change your PIN (<em>Settings › Messages › My PIN › Regenerate</em>). You will then need to invite your contacts again.</li>
+      <li>Anyone on the network can see your computer sending these announcements, plus its IP address and adapter hardware address, as with any connected device. Without your PIN they cannot link the tag to you.</li>
+      </ul>
+      <p><strong>Who can connect.</strong> Only your <strong>verified contacts</strong>: those you added through an invitation and whose key Faro has stored. Before exchanging anything, both computers use those keys to check that the other one is who it claims to be. Contacts added with a PIN only keep talking to you over the internet.</p>
+      <p><strong>Encryption.</strong> The connection between the two computers is encrypted, with new keys for every session. Messages are also end-to-end encrypted and signed, as over the internet. Someone watching the network can see IP addresses, ports, timing and sizes, but not who you are in Faro or what you write.</p>
+      <p><strong>What a connected contact learns.</strong> Your local network IP address and that you are online. To know which conversations to deliver, both computers exchange hidden identifiers of their conversations: the contact can tell how many you listen to, but can only recognise the ones they also know. Faro does not forward messages to third parties.</p>
+      <p><strong>The internet path stays on.</strong> Turning this on does not turn off the internet server: when you are online, each message goes over the internet <strong>and</strong> the local network, and is stored once. Traffic sent directly over the local network does not pass through FerchoLabs or third-party servers.</p>
+      <p><strong>What is stored.</strong> Your computer only stores whether you turned the option on and whether you have seen the offer and the firewall notice. Devices heard and connection data stay in memory and are discarded when you turn the option off or close Faro. They are not written to logs or sent to any service. Messages are kept like any other message.</p>
+      <p>Email: <a href="mailto:fercholabs@outlook.com">fercholabs@outlook.com</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
