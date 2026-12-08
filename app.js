@@ -164,6 +164,34 @@ tabs.forEach((tab, index) => {
   });
 });
 
+/* Vídeo del Modo Fantasma: sin sonido; solo se reproduce solo si se ve en pantalla,
+   el sistema no pide reducir el movimiento y no está activo el ahorro de datos.
+   Si la persona lo pausa, no vuelve a arrancar solo. */
+const ghostVideo = document.querySelector("#ghost-video");
+if (ghostVideo) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const saveData = navigator.connection?.saveData === true;
+  let pausedByUser = false;
+  let autoPausing = false;
+  ghostVideo.addEventListener("pause", () => {
+    if (!autoPausing && !ghostVideo.ended) pausedByUser = true;
+    autoPausing = false;
+  });
+  ghostVideo.addEventListener("play", () => { pausedByUser = false; });
+  if ("IntersectionObserver" in window && !saveData) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !calm.matches && !pausedByUser) {
+          ghostVideo.play().catch(() => {});
+        } else if (!entry.isIntersecting && !ghostVideo.paused) {
+          autoPausing = true;
+          ghostVideo.pause();
+        }
+      });
+    }, { threshold: 0.5 }).observe(ghostVideo);
+  }
+}
+
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const toast = document.querySelector("#link-toast");

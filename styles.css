@@ -886,10 +886,31 @@ kbd {
 }
 
 .ghost-image {
-  aspect-ratio: 1.24;
+  aspect-ratio: 1.9; /* la captura tiene fondo vacío arriba y abajo: se recorta y deja sitio al vídeo */
   border-radius: 20px;
   background: linear-gradient(135deg,var(--stage-edge),var(--stage-center) 55%,var(--stage-edge));
   box-shadow: var(--shadow);
+}
+
+.ghost-video {
+  margin-top: 18px;
+}
+
+.ghost-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 662;
+  border-radius: 14px;
+  background: var(--stage-edge);
+  box-shadow: var(--shadow);
+}
+
+.ghost-video figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
 }
 
 .privacy-visual-foot {
