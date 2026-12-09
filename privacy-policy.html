@@ -102,7 +102,7 @@
     <header>
       <div>
         <h1>Política de privacidad de Faro Island</h1>
-        <p class="meta">Luis Mayorga (FerchoLabs) · Última actualización: 30 de noviembre de 2026</p>
+        <p class="meta">Luis Mayorga (FerchoLabs) · Última actualización: 8 de diciembre de 2026</p>
       </div>
       <nav aria-label="Idioma">
         <a href="#es">Español</a>
@@ -169,15 +169,20 @@
             <td>Servidor público de modelos de Mozilla (<code>storage.googleapis.com</code>)</td>
             <td>La petición de los archivos del idioma cuando pulsas <strong>Descargar</strong>. Tu texto no se envía. Español ⇄ inglés viene incluido.</td>
           </tr>
+          <tr>
+            <td>Modelo de voz para transcribir</td>
+            <td>Hugging Face (<code>huggingface.co</code>, modelos de <em>whisper.cpp</em>)</td>
+            <td>La petición del archivo del modelo (<code>base</code>, unos 148 MB, o <code>small</code>, unos 488 MB) solo cuando pulsas <strong>Descargar modelo</strong> en Transformar. Faro comprueba su tamaño y su huella SHA-256 antes de guardarlo. La transcripción se hace en tu equipo: tus audios, vídeos y textos no se envían.</td>
+          </tr>
         </tbody>
       </table>
       <p><strong>Enviar un archivo a otro dispositivo:</strong> si lo eliges desde el Estante, Faro muestra un código QR y ofrece ese archivo en tu red Wi-Fi durante un máximo de 5 minutos, mediante HTTP sin cifrar. Úsalo solo en redes de confianza.</p>
       <p><strong>Enlaces:</strong> al abrir un enlace desde Faro se usa tu navegador, y se aplica la política de ese sitio.</p>
       <p><strong>Microsoft Store:</strong> Faro consulta a Windows el estado y la fecha de fin de la prueba para avisarte. Las compras, las descargas y las actualizaciones las gestiona Microsoft según su propia política.</p>
-      <p>Créditos del traductor local: <a href="https://github.com/mozilla/translations">modelos de Mozilla</a>, <a href="https://docs.rs/crate/fxtranslate/0.5.0/source/">código fuente de fxtranslate</a> y <a href="https://www.mozilla.org/en-US/MPL/2.0/">licencia MPL 2.0</a>.</p>
+      <p>Créditos del traductor local: <a href="https://github.com/mozilla/translations">modelos de Mozilla</a>, <a href="https://docs.rs/crate/fxtranslate/0.5.0/source/">código fuente de fxtranslate</a> y <a href="https://www.mozilla.org/en-US/MPL/2.0/">licencia MPL 2.0</a>. Transcripción local: <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> (licencia MIT).</p>
 
       <h2>5. Conservación y borrado</h2>
-      <p>Los datos permanecen en tu equipo hasta que los borres o se alcancen los límites anteriores. Desde Faro puedes borrar los historiales del portapapeles, de notificaciones, de traducciones, de letras y de uso de cámara y micrófono. Al desinstalar, comprueba si queda la carpeta de datos y elimínala si quieres borrarlo todo. Tus capturas, grabaciones y archivos convertidos no se borran al desinstalar.</p>
+      <p>Los datos permanecen en tu equipo hasta que los borres o se alcancen los límites anteriores. Desde Faro puedes borrar los historiales del portapapeles, de notificaciones, de traducciones, de letras y de uso de cámara y micrófono, y los modelos de voz descargados (en Ajustes › Transformar). Al desinstalar, comprueba si queda la carpeta de datos y elimínala si quieres borrarlo todo. Tus capturas, grabaciones y archivos convertidos no se borran al desinstalar.</p>
 
       <h2>6. Menores</h2>
       <p>Faro es una herramienta de uso general. No está dirigida a menores de forma específica y FerchoLabs no recopila datos de sus usuarios.</p>
@@ -190,7 +195,7 @@
 
     <section id="en" lang="en">
       <h2>Privacy Policy (English)</h2>
-      <p class="meta">Luis Mayorga (FerchoLabs) · Last updated: November 30, 2026</p>
+      <p class="meta">Luis Mayorga (FerchoLabs) · Last updated: December 8, 2026</p>
 
       <h2>1. Summary</h2>
       <p><strong>Faro Island</strong> is a Windows productivity app. This policy covers the Microsoft Store edition. No account is needed. FerchoLabs does not receive your files, text, recordings or histories: Faro has no advertising, analytics or automatic error reporting. Some features connect to third-party services, described in section 4.</p>
@@ -225,13 +230,14 @@
         <li><strong>Weather</strong> (<code>api.met.no</code>): coordinates of the city you choose, periodically while weather is on. Off by default. City search runs on your device.</li>
         <li><strong>Translation with your key</strong> (DeepL or Microsoft Translator): only if you add a key, the text you translate and the languages.</li>
         <li><strong>Language downloads</strong> (Mozilla’s public model server, <code>storage.googleapis.com</code>): the request for the files when you select <strong>Download</strong>. Your text is not sent. Spanish ⇄ English is included.</li>
+        <li><strong>Speech model for transcription</strong> (Hugging Face, <code>huggingface.co</code>, <em>whisper.cpp</em> models): the request for the model file (<code>base</code>, about 148 MB, or <code>small</code>, about 488 MB) only when you select <strong>Download model</strong> in Convert. Faro checks its size and SHA-256 hash before saving it. Transcription runs on your device: your audio, video and text are not sent.</li>
         <li><strong>Send a file to another device:</strong> if you choose it from the Shelf, Faro shows a QR code and serves that file on your Wi-Fi network for up to 5 minutes over unencrypted HTTP. Use it only on trusted networks.</li>
         <li><strong>Links and Microsoft Store:</strong> links open in your browser. Faro asks Windows for the trial status and expiry date. Microsoft handles purchases, downloads and updates under its own policy.</li>
       </ul>
-      <p>Local translation credits: <a href="https://github.com/mozilla/translations">Mozilla models</a>, <a href="https://docs.rs/crate/fxtranslate/0.5.0/source/">fxtranslate source</a> and <a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL 2.0 license</a>.</p>
+      <p>Local translation credits: <a href="https://github.com/mozilla/translations">Mozilla models</a>, <a href="https://docs.rs/crate/fxtranslate/0.5.0/source/">fxtranslate source</a> and <a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL 2.0 license</a>. Local transcription: <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> (MIT license).</p>
 
       <h2>5. Retention and deletion</h2>
-      <p>Data stays on your device until you delete it or the limits above are reached. In Faro you can clear the clipboard, notification, translation, lyrics, and camera and microphone histories. After uninstalling, check whether the data folder remains and delete it to remove everything. Screenshots, recordings and converted files are not removed.</p>
+      <p>Data stays on your device until you delete it or the limits above are reached. In Faro you can clear the clipboard, notification, translation, lyrics, and camera and microphone histories, and downloaded speech models (Settings › Convert). After uninstalling, check whether the data folder remains and delete it to remove everything. Screenshots, recordings and converted files are not removed.</p>
 
       <h2>6. Children</h2>
       <p>Faro is a general-purpose tool. It is not specifically directed at children, and FerchoLabs does not collect data from its users.</p>
