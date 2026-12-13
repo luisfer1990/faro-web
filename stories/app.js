@@ -228,26 +228,32 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
       e.preventDefault();
       goToSlide(currentSlide + 1);
-    } else if (/^[1-6]$/.test(e.key)) {
+    } else if (/^[1-7]$/.test(e.key)) {
       goToSlide(Number(e.key) - 1);
     }
   });
 
   /* ========================================================================
-     SLIDE 2: ASÍ SE VE EN TU PANTALLA (isla en reposo con reloj  →  karaoke)
+     SLIDES 2 Y 3: LA ISLA EN TU PANTALLA (fija con la hora)  Y  MODO KARAOKE
      ======================================================================== */
-  const SCREEN_SLIDE = 1;
+  const KARAOKE_SLIDE = 2;
   const heroIsland = document.getElementById("hero-island");
   const islandToggle = document.getElementById("island-toggle");
   const islandDrawer = document.getElementById("island-drawer");
   const heroPlayBtn = document.getElementById("hero-play-btn");
   const heroEq = document.getElementById("hero-eq");
-  const screenLead = document.getElementById("screen-lead");
-  const LEADS = {
-    clock: "Arriba, siempre a mano: la hora y el clima sin abrir nada.",
-    music: "Suena una canción y la isla se convierte en karaoke con la letra sincronizada.",
-  };
-  let screenTimers = [];
+  const karaokeLines = document.getElementById("karaoke-lines");
+  const LYRICS = [
+    "Y despeja el cielo al caminar",
+    "Brilla el faro sobre el mar en calma",
+    "Gira el haz entre la bruma azul",
+    "Cada nota marca el rumbo a casa",
+    "Mientras duerme toda la ciudad",
+    "Suben olas suaves a la orilla",
+  ];
+  let lyricIndex = 2;
+  let karaokeTimers = [];
+  let lyricInterval = null;
 
   // Reloj real del visitante en la isla y en la barra de tareas
   function pad(n) {
@@ -280,42 +286,52 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function setIslandMode(mode) {
-    if (!heroIsland) return;
-    heroIsland.classList.toggle("is-rest", mode === "clock");
-    if (screenLead) screenLead.textContent = LEADS[mode];
+  // La letra avanza línea por línea mientras suena la canción
+  function renderLyrics() {
+    if (!karaokeLines) return;
+    const at = (i) => LYRICS[(i + LYRICS.length) % LYRICS.length];
+    const [dim, live, next] = karaokeLines.querySelectorAll("span");
+    karaokeLines.classList.remove("is-advancing");
+    void karaokeLines.offsetWidth;
+    karaokeLines.classList.add("is-advancing");
+    if (dim) dim.textContent = at(lyricIndex - 1);
+    if (live) live.textContent = at(lyricIndex);
+    if (next) next.textContent = at(lyricIndex + 1);
   }
 
-  function clearScreenTimers() {
-    screenTimers.forEach((t) => window.clearTimeout(t));
-    screenTimers = [];
+  function isPlaying() {
+    return !heroPlayBtn || heroPlayBtn.getAttribute("aria-pressed") === "true";
   }
 
-  // Al entrar en la diapositiva: primero la isla en reposo (reloj y clima); después suena una canción y se abre el karaoke
-  function playScreenSequence() {
-    clearScreenTimers();
+  function stopKaraoke() {
+    karaokeTimers.forEach((t) => window.clearTimeout(t));
+    karaokeTimers = [];
+    if (lyricInterval) window.clearInterval(lyricInterval);
+    lyricInterval = null;
+  }
+
+  function startKaraoke() {
+    stopKaraoke();
     setIslandExpanded(false);
-    setIslandMode("clock");
-    screenTimers.push(window.setTimeout(() => setIslandMode("music"), 2400));
-    screenTimers.push(window.setTimeout(() => setIslandExpanded(true), 3100));
+    karaokeTimers.push(window.setTimeout(() => setIslandExpanded(true), 450));
+    lyricInterval = window.setInterval(() => {
+      if (!isPlaying() || !heroIsland.classList.contains("is-expanded")) return;
+      lyricIndex = (lyricIndex + 1) % LYRICS.length;
+      renderLyrics();
+    }, 2600);
   }
 
   document.addEventListener("faro:slide", (e) => {
-    if (e.detail === SCREEN_SLIDE) {
-      playScreenSequence();
+    if (e.detail === KARAOKE_SLIDE) {
+      startKaraoke();
     } else {
-      clearScreenTimers();
+      stopKaraoke();
     }
   });
 
   if (islandToggle) {
     islandToggle.addEventListener("click", () => {
-      clearScreenTimers();
-      if (heroIsland.classList.contains("is-rest")) {
-        setIslandMode("music");
-        setIslandExpanded(true);
-        return;
-      }
+      karaokeTimers.forEach((t) => window.clearTimeout(t));
       const expanded = heroIsland.classList.contains("is-expanded");
       setIslandExpanded(!expanded);
     });
@@ -331,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================================================
-     SLIDE 3: FUNCIONES CLAVE INTERACTIVAS + SOPORTE PARA GIFs REALES
+     SLIDE 4: FUNCIONES CLAVE INTERACTIVAS + SOPORTE PARA GIFs REALES
      ======================================================================== */
   const featureTabs = Array.from(document.querySelectorAll(".feature-tab"));
   const featurePanels = Array.from(document.querySelectorAll(".feature-panel"));
@@ -422,7 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (recTimer) {
     window.setInterval(() => {
-      if (currentSlide === 2 && !document.getElementById("panel-grabar")?.hidden) {
+      if (currentSlide === 3 && !document.getElementById("panel-grabar")?.hidden) {
         recSeconds = (recSeconds + 1) % 60;
         recTimer.textContent = `00:${String(recSeconds).padStart(2, "0")}`;
       }
@@ -430,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================================================
-     SLIDE 4: COMPAÑEROS ANIMADOS INTERACTIVOS
+     SLIDE 5: COMPAÑEROS ANIMADOS INTERACTIVOS
      ======================================================================== */
   const companionStage = document.getElementById("companion-stage");
   const companionImg = document.getElementById("companion-img");
@@ -492,7 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnGreet) btnGreet.addEventListener("click", triggerGreeting);
 
   /* ========================================================================
-     SLIDE 6: CTAs INTELIGENTES (STORE, COPIAR PARA PC, COMPARTIR WHATSAPP)
+     SLIDE 7: CTAs INTELIGENTES (STORE, COPIAR PARA PC, COMPARTIR WHATSAPP)
      ======================================================================== */
   const btnStore = document.getElementById("btn-store");
   const btnCopyPc = document.getElementById("btn-copy-pc");
