@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  Plantilla de la portada para WhatsApp (1200x630).
+  Regenerar la imagen (desde faro-stories/):
+    & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=4000 --screenshot="$PWD\tools\og-cover-raw.png" "file:///$PWD/tools/og-cover.html"
+  Luego convertir a JPG (< 300 KB, requisito de WhatsApp):
+    python -c "from PIL import Image; Image.open('tools/og-cover-raw.png').convert('RGB').save('assets/og-cover.jpg', quality=90, optimize=True)"
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 30%, #22304a 0%, rgba(22,30,46,0) 70%),
+      linear-gradient(180deg, #121a29 0%, #161e2e 55%, #0f1622 100%);
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: #fff7ed;
+  }
+  /* Estrellas tenues */
+  .stars { position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1.4px 1.4px at 8% 18%, rgba(255,247,237,.55), transparent),
+      radial-gradient(1.2px 1.2px at 17% 62%, rgba(255,247,237,.35), transparent),
+      radial-gradient(1.6px 1.6px at 26% 9%, rgba(255,247,237,.5), transparent),
+      radial-gradient(1.2px 1.2px at 71% 14%, rgba(255,247,237,.45), transparent),
+      radial-gradient(1.4px 1.4px at 84% 58%, rgba(255,247,237,.35), transparent),
+      radial-gradient(1.6px 1.6px at 93% 22%, rgba(255,247,237,.5), transparent),
+      radial-gradient(1.1px 1.1px at 62% 80%, rgba(255,247,237,.3), transparent),
+      radial-gradient(1.1px 1.1px at 37% 84%, rgba(255,247,237,.3), transparent);
+  }
+  /* Haces del faro: nacen en la cabeza de la "f" y barren a ambos lados */
+  .beams { position: absolute; left: 600px; top: 128px; width: 0; height: 0; }
+  .beam { position: absolute; top: -90px; height: 180px; width: 700px; filter: blur(10px); }
+  .beam i { position: absolute; inset: 0; display: block; }
+  .beam.right { left: 0; transform: rotate(-4deg); transform-origin: 0 50%; }
+  .beam.right i {
+    clip-path: polygon(0 46%, 100% 4%, 100% 96%, 0 54%);
+    background: linear-gradient(90deg, rgba(255,213,128,.85) 0%, rgba(255,213,128,.3) 40%, rgba(255,213,128,0) 100%);
+  }
+  .beam.left { right: 0; transform: rotate(4deg); transform-origin: 100% 50%; }
+  .beam.left i {
+    clip-path: polygon(100% 46%, 0 4%, 0 96%, 100% 54%);
+    background: linear-gradient(270deg, rgba(255,213,128,.7) 0%, rgba(255,213,128,.22) 40%, rgba(255,213,128,0) 100%);
+  }
+  .halo {
+    position: absolute; left: 600px; top: 150px; width: 520px; height: 520px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,213,128,.42) 0%, rgba(255,213,128,.12) 32%, rgba(255,213,128,0) 62%);
+  }
+  .brand {
+    position: absolute; left: 0; right: 0; top: 56px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .icon {
+    width: 196px; height: 196px; border-radius: 46px; display: block;
+    box-shadow: 0 0 0 1px rgba(255,213,128,.25), 0 0 60px rgba(255,213,128,.35), 0 22px 50px rgba(0,0,0,.55);
+  }
+  h1 {
+    margin: 26px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 700;
+    font-size: 112px; line-height: .95; letter-spacing: -0.03em; color: #fff7ed;
+    text-shadow: 0 0 40px rgba(255,213,128,.25);
+  }
+  p {
+    margin: 14px 0 0; font-size: 30px; font-weight: 500; color: rgba(255,247,237,.78);
+    letter-spacing: -0.005em;
+  }
+  .badge {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 20px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,213,128,.35);
+    font-size: 21px; font-weight: 600; color: #ffd580;
+  }
+  .badge svg { width: 20px; height: 20px; fill: #ffd580; }
+  /* Mar: línea de horizonte con reflejo */
+  .sea { position: absolute; left: 0; right: 0; bottom: 0; height: 46px;
+    background: linear-gradient(180deg, rgba(255,213,128,.07), rgba(15,22,34,0));
+    border-top: 1px solid rgba(255,213,128,.12); }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="halo"></div>
+  <div class="beams"><div class="beam left"><i></i></div><div class="beam right"><i></i></div></div>
+  <div class="brand">
+    <img class="icon" src="../assets/icon.png" alt="" />
+    <h1>Faro</h1>
+    <p>La isla dinámica de productividad para Windows</p>
+    <span class="badge">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></svg>
+      Disponible en Microsoft Store · Windows 10 y 11
+    </span>
+  </div>
+</body>
+</html>

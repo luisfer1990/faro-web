@@ -12,7 +12,7 @@ faro-stories/
 ├── README.md                # Esta guía
 └── assets/
     ├── icon.png             # Logo oficial de Faro
-    ├── og-cover.png         # Portada 1200×630 px para WhatsApp
+    ├── og-cover.jpg         # Portada 1200×630 px para WhatsApp
     ├── demos/               # Carpeta lista para tus GIFs o capturas reales
     └── mascotas/            # Sprites reales de Faro (Farito, Shiro, Capi, Bit-0, Coral)
 ```
@@ -59,16 +59,16 @@ Si dejas un campo vacío (`""`), la diapositiva mantiene su demostración intera
 
 ## 4. Imagen de portada para WhatsApp (`1200×630 px`)
 
-Ya se incluyó una portada base real en `assets/og-cover.png` (`1200×630 px`, ~94 KB). Si deseas cambiarla:
+La portada `assets/og-cover.jpg` (`1200×630 px`, ~55 KB) muestra la "f" de Faro iluminada como un faro. Se genera desde `tools/og-cover.html` (el comando está al inicio de ese archivo). Si deseas cambiarla:
 
-1. Reemplaza `assets/og-cover.png` por tu imagen final de **1200×630 px** (procura que pese menos de **300 KB** en PNG o JPG para que WhatsApp la cargue siempre).
+1. Reemplaza `assets/og-cover.jpg` por tu imagen final de **1200×630 px** (procura que pese menos de **300 KB** en PNG o JPG para que WhatsApp la cargue siempre).
 2. En `index.html`, reemplaza `https://TU-USUARIO.github.io/TU-REPO/` por la URL pública real de tu sitio en las etiquetas:
    - `og:url`
    - `og:image`
    - `og:image:secure_url`
    - `twitter:image`
 
-> **Importante:** WhatsApp **no lee rutas relativas** (`assets/og-cover.png`) ni archivos locales; la etiqueta `og:image` debe tener la URL absoluta con `https://`.
+> **Importante:** WhatsApp **no lee rutas relativas** (`assets/og-cover.jpg`) ni archivos locales; la etiqueta `og:image` debe tener la URL absoluta con `https://`.
 
 ---
 
@@ -80,3 +80,5 @@ Ya se incluyó una portada base real en `assets/og-cover.png` (`1200×630 px`, ~
    - **Branch:** `main` y carpeta `/` (root).
 3. Guarda y espera ~1 minuto a que aparezca tu enlace `https://TU-USUARIO.github.io/TU-REPO/`.
 4. Antes de enviar por WhatsApp, valida que `og:image` apunte a esa URL exacta y pruébalo enviándotelo a tu propio chat.
+
+> **Caché de WhatsApp:** si cambias la portada, sube el número de `?v=2` en `og:image` (p. ej. `?v=3`) para que WhatsApp descargue la nueva imagen.
