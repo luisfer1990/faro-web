@@ -333,6 +333,25 @@ svg {
   display: flex;
   justify-content: center;
   padding-top: 4px;
+  /* Oculta hasta pulsar «Explorar»: así la portada abre solo con el logo */
+  position: absolute;
+  top: 6px;
+  left: 20px;
+  right: 20px;
+  z-index: 3;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-18px) scale(0.94);
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.island-dock.is-revealed {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s;
 }
 
 .hero-island {
@@ -630,6 +649,7 @@ svg {
 }
 
 .slide-hero .slide-inner {
+  position: relative;
   overflow-x: clip;
 }
 

@@ -268,11 +268,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // La isla empieza compacta: «Explorar» la abre con las letras y, ya abierta, pasa a la siguiente diapositiva
+  // La isla está oculta al abrir: «Explorar» la muestra con las letras y, ya abierta, pasa a la siguiente diapositiva
   const heroExplore = document.getElementById("hero-explore");
   if (heroExplore) {
     heroExplore.addEventListener("click", () => {
-      if (heroIsland && !heroIsland.classList.contains("is-expanded")) {
+      const dock = heroIsland ? heroIsland.closest(".island-dock") : null;
+      if (dock && !dock.classList.contains("is-revealed")) {
+        // Primer toque: aparece la isla y se abre en modo karaoke
+        dock.classList.add("is-revealed");
+        window.setTimeout(() => setIslandExpanded(true), 260);
+      } else if (heroIsland && !heroIsland.classList.contains("is-expanded")) {
         setIslandExpanded(true);
       } else {
         goToSlide(currentSlide + 1);
