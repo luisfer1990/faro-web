@@ -59,7 +59,7 @@ Si dejas un campo vacío (`""`), la diapositiva mantiene su demostración intera
 
 ## 4. Imagen de portada para WhatsApp (`1200×630 px`)
 
-La portada `assets/og-cover.jpg` (`1200×630 px`, ~55 KB) muestra la "f" de Faro iluminada como un faro. Se genera desde `tools/og-cover.html` (el comando está al inicio de ese archivo). Si deseas cambiarla:
+La portada `assets/og-cover.jpg` (`1200×630 px`, ~55 KB) muestra el logo del asistente de configuración: la "f" convertida en un faro blanco y rojo que alumbra el mar. Se genera desde `tools/og-cover.html` (el comando está al inicio de ese archivo). Si deseas cambiarla:
 
 1. Reemplaza `assets/og-cover.jpg` por tu imagen final de **1200×630 px** (procura que pese menos de **300 KB** en PNG o JPG para que WhatsApp la cargue siempre).
 2. En `index.html`, reemplaza `https://TU-USUARIO.github.io/TU-REPO/` por la URL pública real de tu sitio en las etiquetas:
@@ -81,4 +81,4 @@ La portada `assets/og-cover.jpg` (`1200×630 px`, ~55 KB) muestra la "f" de Faro
 3. Guarda y espera ~1 minuto a que aparezca tu enlace `https://TU-USUARIO.github.io/TU-REPO/`.
 4. Antes de enviar por WhatsApp, valida que `og:image` apunte a esa URL exacta y pruébalo enviándotelo a tu propio chat.
 
-> **Caché de WhatsApp:** si cambias la portada, sube el número de `?v=2` en `og:image` (p. ej. `?v=3`) para que WhatsApp descargue la nueva imagen.
+> **Caché de WhatsApp:** si cambias la portada, sube el número de `?v=3` en `og:image` (p. ej. `?v=4`) para que WhatsApp descargue la nueva imagen.
