@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="app-backdrop">
@@ -223,8 +223,8 @@
               <!-- Guía táctil inferior -->
               <div class="hero-footer">
                 <span class="swipe-hint">Desliza o toca los bordes</span>
-                <button class="btn-explore" type="button" data-next data-interactive>
-                  Explorar
+                <button class="btn-explore" id="hero-explore" type="button" aria-controls="island-drawer" data-interactive>
+                  <span class="btn-explore-label">Explorar</span>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
@@ -634,6 +634,6 @@
     </button>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

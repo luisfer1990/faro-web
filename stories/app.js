@@ -238,7 +238,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const islandDrawer = document.getElementById("island-drawer");
   const heroPlayBtn = document.getElementById("hero-play-btn");
   const heroEq = document.getElementById("hero-eq");
-  let userToggledIsland = false;
 
   function setIslandExpanded(expanded) {
     if (!heroIsland || !islandToggle || !islandDrawer) return;
@@ -249,11 +248,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sub) {
       sub.textContent = expanded ? "Toca para contraer" : "Toca para expandir la isla";
     }
+    const exploreLabel = document.querySelector("#hero-explore .btn-explore-label");
+    if (exploreLabel) exploreLabel.textContent = expanded ? "Siguiente" : "Explorar";
   }
 
   if (islandToggle) {
     islandToggle.addEventListener("click", () => {
-      userToggledIsland = true;
       const expanded = heroIsland.classList.contains("is-expanded");
       setIslandExpanded(!expanded);
     });
@@ -268,14 +268,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Expansión automática inicial para mostrar la isla cobrando vida al abrir
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!prefersReducedMotion) {
-    window.setTimeout(() => {
-      if (!userToggledIsland && currentSlide === 0) {
+  // La isla empieza compacta: «Explorar» la abre con las letras y, ya abierta, pasa a la siguiente diapositiva
+  const heroExplore = document.getElementById("hero-explore");
+  if (heroExplore) {
+    heroExplore.addEventListener("click", () => {
+      if (heroIsland && !heroIsland.classList.contains("is-expanded")) {
         setIslandExpanded(true);
+      } else {
+        goToSlide(currentSlide + 1);
       }
-    }, 950);
+    });
   }
 
   /* ========================================================================
