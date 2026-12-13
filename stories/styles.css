@@ -182,7 +182,8 @@ svg {
 
 .story-progress {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
 }
 
@@ -267,6 +268,8 @@ svg {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+  /* clip: impide que el navegador desplace el visor al enfocar o animar contenido */
+  overflow: clip;
 }
 
 .slides-track {
@@ -329,35 +332,252 @@ svg {
   padding-top: 6px;
 }
 
-.island-dock {
+/* Portada: el logo centrado */
+.hero-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  padding-top: 4px;
-  /* Oculta hasta pulsar «Explorar»: así la portada abre solo con el logo */
-  position: absolute;
-  top: 6px;
-  left: 20px;
-  right: 20px;
-  z-index: 3;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-18px) scale(0.94);
-  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
 }
 
-.island-dock.is-revealed {
+/* Diapositiva 2: pantalla de Windows con la isla (reloj  →  karaoke) */
+.screen-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+}
+
+.desk-screen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  max-height: 520px;
+  margin: auto 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 247, 237, 0.16);
+  box-shadow: 0 0 0 6px rgba(10, 14, 22, 0.9), 0 0 0 7px rgba(255, 247, 237, 0.08), 0 26px 60px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.3s ease, transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
+}
+
+.slide-screen.is-active .desk-screen {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
   transform: none;
-  transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out), visibility 0s;
+  transition: opacity 0.45s var(--ease-out) 0.12s, transform 0.6s var(--ease-out) 0.12s, visibility 0s;
 }
+
+/* Fondo de escritorio estilo Windows 11 (pétalos azules) */
+.desk-wallpaper {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 78%, rgba(120, 180, 255, 0.55) 0%, rgba(60, 110, 220, 0.25) 35%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 22% 70%, rgba(80, 140, 255, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 80% 70%, rgba(120, 100, 255, 0.3) 0%, transparent 70%),
+    linear-gradient(180deg, #0b1a3a 0%, #102a5c 55%, #183a7a 100%);
+}
+
+/* Ventana de trabajo de fondo: la isla flota encima sin estorbar */
+.desk-window {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 34%;
+  bottom: 64px;
+  border-radius: 10px;
+  background: rgba(243, 244, 248, 0.94);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.desk-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  background: #e3e6ee;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #4b5568;
+}
+
+.desk-window-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b9c0cf;
+}
+
+.desk-window-bar span {
+  margin-left: 6px;
+}
+
+.desk-window-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 14px;
+}
+
+.desk-window-body b {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: #d5dae4;
+}
+
+.desk-window-body b:first-child {
+  height: 11px;
+  width: 55%;
+  background: #aab3c5;
+}
+
+.desk-window-body b.short {
+  width: 70%;
+}
+
+/* La isla vive arriba al centro de la pantalla, como en Windows */
+.island-dock {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+/* Barra de tareas */
+.desk-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 0;
+  background: rgba(20, 26, 40, 0.82);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tb-apps {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding-left: 52px;
+}
+
+.tb-start,
+.tb-app {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-start svg {
+  width: 17px;
+  height: 17px;
+  fill: #4cc2ff;
+  stroke: none;
+}
+
+.tb-search svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #e6eaf2;
+  stroke-width: 2;
+}
+
+.tb-folder::before {
+  content: "";
+  width: 18px;
+  height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #ffd46b, #f2b233);
+}
+
+.tb-doc::before {
+  content: "";
+  width: 15px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4f8cf7, #2b62d9);
+}
+
+.tb-faro img {
+  border-radius: 5px;
+  display: block;
+}
+
+.tb-app.is-open::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: #9aa6bd;
+}
+
+.tb-faro.is-open::after {
+  width: 12px;
+  background: #4cc2ff;
+}
+
+.tb-tray {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e6eaf2;
+}
+
+.tb-tray svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.tb-tray svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.tb-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.6rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
 
 .hero-island {
   width: 100%;
-  max-width: 312px;
-  background: var(--surface-strong);
+  max-width: 296px;
+  background: rgba(6, 8, 12, 0.94);
   border: 1px solid rgba(255, 213, 128, 0.28);
   border-radius: 26px;
   backdrop-filter: blur(22px);
@@ -366,8 +586,73 @@ svg {
   transition: max-width 0.42s var(--ease-out), border-radius 0.42s var(--ease-out), border-color 0.25s ease;
 }
 
+.hero-island.is-rest {
+  max-width: 214px;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.island-rest {
+  display: none;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-island.is-rest .island-rest {
+  display: flex;
+}
+
+.hero-island.is-rest .island-track,
+.hero-island.is-rest .eq-bars,
+.hero-island.is-rest .island-clock {
+  display: none;
+}
+
+.rest-ring {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.rest-clock {
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.rest-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.rest-weather svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: none;
+}
+
+.rest-weather .cloud {
+  fill: #e8eefa;
+}
+
+.rest-weather .rain {
+  stroke: #5fb4ff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
 .hero-island.is-expanded {
-  max-width: 360px;
+  max-width: 100%;
   border-radius: 22px;
   border-color: rgba(255, 213, 128, 0.48);
 }

@@ -111,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     currentSlide = nextIndex;
     slidesTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+    if (storyViewport) storyViewport.scrollLeft = 0;
 
     slides.forEach((slide, i) => {
       const isActive = i === currentSlide;
@@ -134,6 +135,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (deskPrev) deskPrev.disabled = currentSlide === 0;
     if (deskNext) deskNext.disabled = currentSlide === TOTAL_SLIDES - 1;
+
+    document.dispatchEvent(new CustomEvent("faro:slide", { detail: currentSlide }));
   }
 
   // Botones de progreso superior y accesos directos [data-go] / [data-next]
@@ -225,19 +228,46 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
       e.preventDefault();
       goToSlide(currentSlide + 1);
-    } else if (/^[1-5]$/.test(e.key)) {
+    } else if (/^[1-6]$/.test(e.key)) {
       goToSlide(Number(e.key) - 1);
     }
   });
 
   /* ========================================================================
-     SLIDE 1: SIMULACIÓN INTERACTIVA DE LA ISLA DINÁMICA
+     SLIDE 2: ASÍ SE VE EN TU PANTALLA (isla en reposo con reloj  →  karaoke)
      ======================================================================== */
+  const SCREEN_SLIDE = 1;
   const heroIsland = document.getElementById("hero-island");
   const islandToggle = document.getElementById("island-toggle");
   const islandDrawer = document.getElementById("island-drawer");
   const heroPlayBtn = document.getElementById("hero-play-btn");
   const heroEq = document.getElementById("hero-eq");
+  const screenLead = document.getElementById("screen-lead");
+  const LEADS = {
+    clock: "Arriba, siempre a mano: la hora y el clima sin abrir nada.",
+    music: "Suena una canción y la isla se convierte en karaoke con la letra sincronizada.",
+  };
+  let screenTimers = [];
+
+  // Reloj real del visitante en la isla y en la barra de tareas
+  function pad(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function tickClocks() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = pad(now.getMinutes());
+    const h12 = h % 12 || 12;
+    const ampm = h < 12 ? "a.m." : "p.m.";
+    document.querySelectorAll('[data-clock="island-rest"]').forEach((el) => (el.textContent = `${h12}:${m} ${ampm}`));
+    document.querySelectorAll('[data-clock="island"], [data-clock="taskbar"]').forEach((el) => (el.textContent = `${h}:${m}`));
+    document.querySelectorAll('[data-date="taskbar"]').forEach(
+      (el) => (el.textContent = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`)
+    );
+  }
+  tickClocks();
+  window.setInterval(tickClocks, 15000);
 
   function setIslandExpanded(expanded) {
     if (!heroIsland || !islandToggle || !islandDrawer) return;
@@ -248,12 +278,44 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sub) {
       sub.textContent = expanded ? "Toca para contraer" : "Toca para expandir la isla";
     }
-    const exploreLabel = document.querySelector("#hero-explore .btn-explore-label");
-    if (exploreLabel) exploreLabel.textContent = expanded ? "Siguiente" : "Explorar";
   }
+
+  function setIslandMode(mode) {
+    if (!heroIsland) return;
+    heroIsland.classList.toggle("is-rest", mode === "clock");
+    if (screenLead) screenLead.textContent = LEADS[mode];
+  }
+
+  function clearScreenTimers() {
+    screenTimers.forEach((t) => window.clearTimeout(t));
+    screenTimers = [];
+  }
+
+  // Al entrar en la diapositiva: primero la isla en reposo (reloj y clima); después suena una canción y se abre el karaoke
+  function playScreenSequence() {
+    clearScreenTimers();
+    setIslandExpanded(false);
+    setIslandMode("clock");
+    screenTimers.push(window.setTimeout(() => setIslandMode("music"), 2400));
+    screenTimers.push(window.setTimeout(() => setIslandExpanded(true), 3100));
+  }
+
+  document.addEventListener("faro:slide", (e) => {
+    if (e.detail === SCREEN_SLIDE) {
+      playScreenSequence();
+    } else {
+      clearScreenTimers();
+    }
+  });
 
   if (islandToggle) {
     islandToggle.addEventListener("click", () => {
+      clearScreenTimers();
+      if (heroIsland.classList.contains("is-rest")) {
+        setIslandMode("music");
+        setIslandExpanded(true);
+        return;
+      }
       const expanded = heroIsland.classList.contains("is-expanded");
       setIslandExpanded(!expanded);
     });
@@ -268,25 +330,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // La isla está oculta al abrir: «Explorar» la muestra con las letras y, ya abierta, pasa a la siguiente diapositiva
-  const heroExplore = document.getElementById("hero-explore");
-  if (heroExplore) {
-    heroExplore.addEventListener("click", () => {
-      const dock = heroIsland ? heroIsland.closest(".island-dock") : null;
-      if (dock && !dock.classList.contains("is-revealed")) {
-        // Primer toque: aparece la isla y se abre en modo karaoke
-        dock.classList.add("is-revealed");
-        window.setTimeout(() => setIslandExpanded(true), 260);
-      } else if (heroIsland && !heroIsland.classList.contains("is-expanded")) {
-        setIslandExpanded(true);
-      } else {
-        goToSlide(currentSlide + 1);
-      }
-    });
-  }
-
   /* ========================================================================
-     SLIDE 2: FUNCIONES CLAVE INTERACTIVAS + SOPORTE PARA GIFs REALES
+     SLIDE 3: FUNCIONES CLAVE INTERACTIVAS + SOPORTE PARA GIFs REALES
      ======================================================================== */
   const featureTabs = Array.from(document.querySelectorAll(".feature-tab"));
   const featurePanels = Array.from(document.querySelectorAll(".feature-panel"));
@@ -377,7 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (recTimer) {
     window.setInterval(() => {
-      if (currentSlide === 1 && !document.getElementById("panel-grabar")?.hidden) {
+      if (currentSlide === 2 && !document.getElementById("panel-grabar")?.hidden) {
         recSeconds = (recSeconds + 1) % 60;
         recTimer.textContent = `00:${String(recSeconds).padStart(2, "0")}`;
       }
@@ -385,7 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ========================================================================
-     SLIDE 3: COMPAÑEROS ANIMADOS INTERACTIVOS
+     SLIDE 4: COMPAÑEROS ANIMADOS INTERACTIVOS
      ======================================================================== */
   const companionStage = document.getElementById("companion-stage");
   const companionImg = document.getElementById("companion-img");
@@ -447,7 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (btnGreet) btnGreet.addEventListener("click", triggerGreeting);
 
   /* ========================================================================
-     SLIDE 5: CTAs INTELIGENTES (STORE, COPIAR PARA PC, COMPARTIR WHATSAPP)
+     SLIDE 6: CTAs INTELIGENTES (STORE, COPIAR PARA PC, COMPARTIR WHATSAPP)
      ======================================================================== */
   const btnStore = document.getElementById("btn-store");
   const btnCopyPc = document.getElementById("btn-copy-pc");
