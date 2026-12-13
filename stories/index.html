@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Faro — La isla dinámica de productividad para Windows 10 y 11</title>
+  <meta name="description" content="Faro es una isla dinámica de productividad para Windows 10 y 11: OCR local instantáneo, traducción rápida en pantalla, grabación integrada y compañeros animados. Disponible en Microsoft Store." />
+  <meta name="theme-color" content="#161e2e" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- =======================================================================
+       OPEN GRAPH & WHATSAPP PREVIEW
+       Preconfigurado para https://luisfer1990.github.io/faro-web/stories/
+       Si lo subes a otra carpeta o dominio, actualiza esta URL base (siempre
+       absoluta con https:// para que WhatsApp muestre la portada 1200x630).
+       ======================================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Faro" />
+  <meta property="og:title" content="Faro — La isla dinámica para Windows 10 y 11" />
+  <meta property="og:description" content="OCR local instantáneo, traducción en pantalla, grabación integrada y compañeros animados sin distraerte. Disponible en Microsoft Store." />
+  <meta property="og:url" content="https://luisfer1990.github.io/faro-web/stories/" />
+  <meta property="og:image" content="https://luisfer1990.github.io/faro-web/stories/assets/og-cover.png" />
+  <meta property="og:image:secure_url" content="https://luisfer1990.github.io/faro-web/stories/assets/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Faro, la isla dinámica de productividad para Windows 10 y 11" />
+
+  <!-- Twitter / X Card (respaldo para otros mensajeros) -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faro — La isla dinámica para Windows 10 y 11" />
+  <meta name="twitter:description" content="OCR local, traducción en pantalla, grabación integrada y compañeros animados en Windows 10 y 11." />
+  <meta name="twitter:image" content="https://luisfer1990.github.io/faro-web/stories/assets/og-cover.png" />
+
+  <!-- Tipografías: Fraunces (marca Faro) + Inter (interfaz moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-backdrop">
+    <!-- Botón anterior (solo escritorio) -->
+    <button
+      id="desk-prev"
+      class="desk-nav-btn prev"
+      type="button"
+      aria-label="Diapositiva anterior"
+      disabled
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+
+    <!-- Contenedor 9:16 estilo Web Stories -->
+    <main class="story-frame" id="story-frame" aria-label="Presentación interactiva de Faro">
+      <!-- Barra superior de progreso estilo Stories -->
+      <header class="story-chrome">
+        <nav class="story-progress" aria-label="Progreso de diapositivas">
+          <button class="progress-seg is-active" type="button" data-go="0" aria-label="Ir a portada (1 de 5)" aria-current="step">
+            <span class="progress-fill"></span>
+          </button>
+          <button class="progress-seg" type="button" data-go="1" aria-label="Ir a funciones clave (2 de 5)">
+            <span class="progress-fill"></span>
+          </button>
+          <button class="progress-seg" type="button" data-go="2" aria-label="Ir a compañeros animados (3 de 5)">
+            <span class="progress-fill"></span>
+          </button>
+          <button class="progress-seg" type="button" data-go="3" aria-label="Ir a por qué Faro (4 de 5)">
+            <span class="progress-fill"></span>
+          </button>
+          <button class="progress-seg" type="button" data-go="4" aria-label="Ir a descarga (5 de 5)">
+            <span class="progress-fill"></span>
+          </button>
+        </nav>
+
+        <div class="story-topbar">
+          <div class="brand-mini">
+            <img src="assets/icon.png" alt="" width="20" height="20" />
+            <span>Faro</span>
+          </div>
+          <span class="slide-counter" id="slide-counter" aria-live="polite">1 / 5</span>
+        </div>
+      </header>
+
+      <!-- Área deslizable de diapositivas -->
+      <div class="story-viewport" id="story-viewport">
+        <div class="slides-track" id="slides-track">
+
+          <!-- ===============================================================
+               SLIDE 1: PORTADA / GANCHO
+               =============================================================== -->
+          <section class="slide slide-hero is-active" data-slide="0" aria-hidden="false">
+            <div class="slide-inner hero-layout">
+              <!-- Simulación interactiva de la Isla Dinámica -->
+              <div class="island-dock" data-interactive>
+                <div
+                  class="hero-island"
+                  id="hero-island"
+                  role="region"
+                  aria-label="Simulación interactiva de la isla dinámica de Faro"
+                >
+                  <button
+                    class="island-pill-trigger"
+                    id="island-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="island-drawer"
+                  >
+                    <span class="island-avatar">
+                      <img src="assets/mascotas/farito.png" alt="Farito en la isla" width="26" height="26" />
+                    </span>
+                    <span class="island-track">
+                      <span class="island-title">Luces de medianoche</span>
+                      <span class="island-sub">Toca para expandir la isla</span>
+                    </span>
+                    <span class="eq-bars" id="hero-eq" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </span>
+                    <span class="island-clock">13:53</span>
+                  </button>
+
+                  <div class="island-drawer" id="island-drawer" aria-hidden="true">
+                    <div class="island-modules" aria-hidden="true">
+                      <span class="mod-pill is-on">
+                        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                        Música
+                      </span>
+                      <span class="mod-pill">
+                        <svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" /><path d="M8 12h8" /></svg>
+                        OCR
+                      </span>
+                      <span class="mod-pill">
+                        <svg viewBox="0 0 24 24"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1" /><path d="M14 19l4-9 4 9M15.5 16h5" /></svg>
+                        Traducir
+                      </span>
+                      <span class="mod-pill">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" class="rec-core" /></svg>
+                        Grabar
+                      </span>
+                    </div>
+
+                    <div class="island-now-playing">
+                      <div class="lyric-box">
+                        <span class="lyric-dim">Brilla el faro sobre el mar en calma</span>
+                        <span class="lyric-live">Cada nota marca el rumbo a casa</span>
+                      </div>
+                      <button
+                        class="mini-play-btn"
+                        id="hero-play-btn"
+                        type="button"
+                        aria-label="Pausar o reanudar música en la isla"
+                        aria-pressed="true"
+                      >
+                        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="6" y="5" width="4" height="14" rx="1" />
+                          <rect x="14" y="5" width="4" height="14" rx="1" />
+                        </svg>
+                        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                          <polygon points="7,5 19,12 7,19" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bloque central de marca -->
+              <div class="hero-brand">
+                <div class="hero-icon-wrap">
+                  <img src="assets/icon.png" alt="Logo de Faro" class="hero-icon" width="76" height="76" />
+                </div>
+                <span class="platform-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="1.2" />
+                    <rect x="13" y="3" width="8" height="8" rx="1.2" />
+                    <rect x="3" y="13" width="8" height="8" rx="1.2" />
+                    <rect x="13" y="13" width="8" height="8" rx="1.2" />
+                  </svg>
+                  Windows 10 y 11 · Microsoft Store
+                </span>
+                <h1 class="hero-title">Faro</h1>
+                <p class="hero-subtitle">
+                  La isla dinámica que transforma tu productividad en Windows 10 y 11
+                </p>
+              </div>
+
+              <!-- Guía táctil inferior -->
+              <div class="hero-footer">
+                <span class="swipe-hint">Desliza o toca los bordes</span>
+                <button class="btn-explore" type="button" data-next data-interactive>
+                  Explorar
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SLIDE 2: FUNCIONES CLAVE (INTERACTIVA)
+               =============================================================== -->
+          <section class="slide slide-features" data-slide="1" aria-hidden="true">
+            <div class="slide-inner">
+              <div class="slide-head">
+                <h2 class="slide-title">Todo a un clic, sin cambiar de ventana</h2>
+                <p class="slide-lead">Toca cada herramienta para probar cómo responde desde la isla.</p>
+              </div>
+
+              <!-- Tabs táctiles -->
+              <div class="feature-tabs" role="tablist" aria-label="Funciones clave de Faro" data-interactive>
+                <button
+                  class="feature-tab is-active"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-ocr"
+                  id="tab-ocr"
+                  data-feature="ocr"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" />
+                    <path d="M7 12h10" />
+                  </svg>
+                  <span>OCR local</span>
+                </button>
+                <button
+                  class="feature-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-traduccion"
+                  id="tab-traduccion"
+                  data-feature="traduccion"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1" />
+                    <path d="M14 19l4-9 4 9M15.5 16h5" />
+                  </svg>
+                  <span>Traducción</span>
+                </button>
+                <button
+                  class="feature-tab"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-grabar"
+                  id="tab-grabar"
+                  data-feature="grabar"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <span>Grabación</span>
+                </button>
+              </div>
+
+              <!-- Escenario de demostración visual -->
+              <div class="feature-stage" data-interactive>
+                <!-- PANEL 1: OCR LOCAL -->
+                <div class="feature-panel is-active" id="panel-ocr" role="tabpanel" aria-labelledby="tab-ocr" data-demo-slot="ocr">
+                  <div class="demo-window demo-ocr">
+                    <div class="demo-bar">
+                      <span class="demo-tag tag-ocr">OCR · Motor nativo de Windows</span>
+                      <span class="demo-chip">Sin nube</span>
+                    </div>
+
+                    <div class="ocr-canvas">
+                      <div class="ocr-doc-lines" aria-hidden="true">
+                        <span></span><span></span><span class="short"></span>
+                      </div>
+                      <div class="ocr-selection-box">
+                        <span class="ocr-scan-beam" aria-hidden="true"></span>
+                        <p class="ocr-source-text">Factura #0421 · Total: $148.00</p>
+                      </div>
+                    </div>
+
+                    <div class="ocr-result-row">
+                      <div class="ocr-result-copy">
+                        <span class="result-label">Texto detectado al instante</span>
+                        <strong id="ocr-extracted">Factura #0421 · Total: $148.00</strong>
+                      </div>
+                      <button class="demo-mini-btn" id="btn-demo-ocr-copy" type="button">
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                  <p class="feature-caption">
+                    Recorta cualquier zona de tu pantalla y extrae texto en milisegundos, incluso sin conexión.
+                  </p>
+                </div>
+
+                <!-- PANEL 2: TRADUCCIÓN RÁPIDA -->
+                <div class="feature-panel" id="panel-traduccion" role="tabpanel" aria-labelledby="tab-traduccion" hidden data-demo-slot="traduccion">
+                  <div class="demo-window demo-translate">
+                    <div class="demo-bar">
+                      <span class="demo-tag tag-translate" id="tr-lang-label">Español → Inglés</span>
+                      <button class="demo-swap-btn" id="btn-demo-swap" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" />
+                        </svg>
+                        Cambiar idioma
+                      </button>
+                    </div>
+
+                    <div class="translate-box">
+                      <p class="tr-source" id="tr-source-text">
+                        Recorta cualquier texto en pantalla y tradúcelo directo en tu equipo.
+                      </p>
+                      <div class="tr-divider" aria-hidden="true"></div>
+                      <p class="tr-target" id="tr-target-text">
+                        Crop any text on screen and translate it directly on your PC.
+                      </p>
+                    </div>
+
+                    <div class="translate-footer">
+                      <span class="offline-pill">Local (offline) · Privado</span>
+                      <span class="tr-ready">Listo para pegar</span>
+                    </div>
+                  </div>
+                  <p class="feature-caption">
+                    Traduce lo que copiaste o capturaste directo desde la isla, con modo offline incluido.
+                  </p>
+                </div>
+
+                <!-- PANEL 3: GRABACIÓN INTEGRADA -->
+                <div class="feature-panel" id="panel-grabar" role="tabpanel" aria-labelledby="tab-grabar" hidden data-demo-slot="grabar">
+                  <div class="demo-window demo-record">
+                    <div class="demo-bar">
+                      <span class="rec-status">
+                        <span class="rec-dot" aria-hidden="true"></span>
+                        REC <span id="rec-timer">00:14</span>
+                      </span>
+                      <span class="demo-chip">Pantalla + audio</span>
+                    </div>
+
+                    <div class="rec-preview is-laser" id="rec-preview">
+                      <div class="rec-mock-ui" aria-hidden="true">
+                        <div class="mock-card-line"></div>
+                        <div class="mock-card-grid">
+                          <span></span><span></span>
+                        </div>
+                      </div>
+                      <div class="rec-spotlight-mask" aria-hidden="true"></div>
+                      <div class="rec-laser-dot" aria-hidden="true"></div>
+                      <svg class="rec-draw-svg" viewBox="0 0 220 96" aria-hidden="true">
+                        <path d="M28 66 C 64 24, 132 22, 186 58" />
+                      </svg>
+                    </div>
+
+                    <div class="hud-tools" role="group" aria-label="Herramientas del HUD de grabación">
+                      <button class="hud-tool is-active" type="button" data-hud="laser">Láser</button>
+                      <button class="hud-tool" type="button" data-hud="foco">Foco</button>
+                      <button class="hud-tool" type="button" data-hud="dibujar">Dibujar</button>
+                    </div>
+                  </div>
+                  <p class="feature-caption">
+                    Graba pantalla, cámara o voz con barra HUD flotante para señalar con láser, foco o lápiz.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SLIDE 3: COMPAÑEROS ANIMADOS (INTERACTIVA)
+               =============================================================== -->
+          <section class="slide slide-companions" data-slide="2" aria-hidden="true">
+            <div class="slide-inner">
+              <div class="slide-head">
+                <h2 class="slide-title">Tu escritorio, con vida propia</h2>
+                <p class="slide-lead">Alterna entre compañeros que reaccionan a tu música, pausas y avisos.</p>
+              </div>
+
+              <!-- Escenario vivo con isla y compañero -->
+              <div class="companion-stage" id="companion-stage" data-interactive>
+                <div class="companion-bubble" id="companion-bubble" aria-live="polite">
+                  Iluminando tu jornada sin estorbar.
+                </div>
+
+                <div class="companion-island-scene">
+                  <button
+                    class="companion-sprite-btn"
+                    id="companion-sprite-btn"
+                    type="button"
+                    aria-label="Toca al compañero para que salude"
+                  >
+                    <img
+                      src="assets/mascotas/farito.png"
+                      alt="Farito"
+                      id="companion-img"
+                      width="84"
+                      height="84"
+                    />
+                  </button>
+
+                  <div class="mini-faro-pill">
+                    <span class="mini-pill-dot" aria-hidden="true"></span>
+                    <span class="mini-pill-label" id="companion-pill-status">Farito · En reposo activo</span>
+                  </div>
+                </div>
+
+                <button class="greet-btn" id="btn-greet" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 11V6a2 2 0 0 0-4 0v4M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8" />
+                    <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                  </svg>
+                  Saludar
+                </button>
+              </div>
+
+              <!-- Selector interactivo de estilos -->
+              <div class="companion-picker" role="radiogroup" aria-label="Elegir compañero animado" data-interactive>
+                <button class="companion-chip is-active" type="button" role="radio" aria-checked="true" data-pet="farito">
+                  <img src="assets/mascotas/farito.png" alt="" width="36" height="36" />
+                  <span>Farito</span>
+                </button>
+                <button class="companion-chip" type="button" role="radio" aria-checked="false" data-pet="shiro">
+                  <img src="assets/mascotas/shiro.png" alt="" width="36" height="36" />
+                  <span>Shiro</span>
+                </button>
+                <button class="companion-chip" type="button" role="radio" aria-checked="false" data-pet="capi">
+                  <img src="assets/mascotas/capi.png" alt="" width="36" height="36" />
+                  <span>Capi</span>
+                </button>
+                <button class="companion-chip" type="button" role="radio" aria-checked="false" data-pet="bit-0">
+                  <img src="assets/mascotas/bit-0.png" alt="" width="36" height="36" />
+                  <span>Bit-0</span>
+                </button>
+                <button class="companion-chip" type="button" role="radio" aria-checked="false" data-pet="coral">
+                  <img src="assets/mascotas/coral.png" alt="" width="36" height="36" />
+                  <span>Coral</span>
+                </button>
+              </div>
+
+              <!-- Ficha del compañero seleccionado -->
+              <div class="companion-bio" id="companion-bio">
+                <div class="bio-header">
+                  <strong id="companion-name">Farito</strong>
+                  <span class="bio-tag" id="companion-role">Guardián original</span>
+                </div>
+                <p id="companion-desc">
+                  Proyecta un haz cálido desde la isla y celebra cada descanso o tarea completada.
+                </p>
+              </div>
+
+              <p class="store-count-note">21 compañeros animados disponibles en Microsoft Store</p>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SLIDE 4: POR QUÉ FARO
+               =============================================================== -->
+          <section class="slide slide-why" data-slide="3" aria-hidden="true">
+            <div class="slide-inner">
+              <div class="slide-head">
+                <h2 class="slide-title">Diseñada para fluir, no para estorbar</h2>
+                <p class="slide-lead">Pensada para vivir en tu pantalla todo el día sin hacerse notar.</p>
+              </div>
+
+              <ul class="benefits-list">
+                <li class="benefit-item">
+                  <div class="benefit-icon icon-light" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                    </svg>
+                  </div>
+                  <div class="benefit-copy">
+                    <h3>Ligera y 100% privada</h3>
+                    <p>Motor nativo rápido. El OCR y la traducción funcionan en tu PC, sin cuentas ni anuncios.</p>
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="benefit-icon icon-win" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="3" y="3" width="8" height="8" rx="1.2" />
+                      <rect x="13" y="3" width="8" height="8" rx="1.2" />
+                      <rect x="3" y="13" width="8" height="8" rx="1.2" />
+                      <rect x="13" y="13" width="8" height="8" rx="1.2" />
+                    </svg>
+                  </div>
+                  <div class="benefit-copy">
+                    <h3>Nativa para Windows 10 y 11</h3>
+                    <p>Estética Fluent que respeta tu tema oscuro o claro, audio del sistema y notificaciones.</p>
+                  </div>
+                </li>
+
+                <li class="benefit-item">
+                  <div class="benefit-icon icon-ghost" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 3a7 7 0 0 0-7 7v10l3.5-2.5L12 20l3.5-2.5L19 20V10a7 7 0 0 0-7-7z" />
+                      <circle cx="9.5" cy="10" r="1" />
+                      <circle cx="14.5" cy="10" r="1" />
+                    </svg>
+                  </div>
+                  <div class="benefit-copy">
+                    <h3>Sin distracciones (Modo Fantasma)</h3>
+                    <p>Se vuelve translúcida y atravesable con el ratón para no bloquear jamás tus botones.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="trust-strip" aria-label="Garantías de Faro">
+                <span>Sin cuenta</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>Sin publicidad</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span>Windows 10 / 11</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===============================================================
+               SLIDE 5: LLAMADO A LA ACCIÓN (CTA)
+               =============================================================== -->
+          <section class="slide slide-cta" data-slide="4" aria-hidden="true">
+            <div class="slide-inner cta-layout">
+              <div class="cta-head">
+                <img src="assets/icon.png" alt="Faro" class="cta-logo" width="68" height="68" />
+                <h2 class="cta-title">Lleva Faro a tu Windows</h2>
+                <p class="cta-subtitle">
+                  Instálala desde la Microsoft Store o guarda el enlace para abrirlo directo en tu computadora.
+                </p>
+              </div>
+
+              <div class="cta-actions" data-interactive>
+                <!-- Botón principal Microsoft Store -->
+                <a
+                  id="btn-store"
+                  class="btn-primary"
+                  href="https://apps.microsoft.com/detail/9P4DD78ZZ1D3?hl=es&gl=EC&ocid=pdpshare"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="8" height="8" rx="1.2" />
+                    <rect x="13" y="3" width="8" height="8" rx="1.2" />
+                    <rect x="3" y="13" width="8" height="8" rx="1.2" />
+                    <rect x="13" y="13" width="8" height="8" rx="1.2" />
+                  </svg>
+                  <span>Descargar en Microsoft Store</span>
+                </a>
+
+                <!-- Botón secundario inteligente para abrir en PC -->
+                <button id="btn-copy-pc" class="btn-secondary" type="button">
+                  <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span id="copy-pc-label">Copiar enlace para abrir en mi PC</span>
+                </button>
+
+                <!-- Botón compartir por WhatsApp -->
+                <button id="btn-share-wa" class="btn-whatsapp" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                    <path d="M9.5 9.2c.2-.5.4-.5.7-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.5-.2.7-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3 0 .5-.5.7-.6.3-1.8.4-3.4-.3-1.8-.8-3.4-2.4-4.2-4.2-.7-1.6-.6-2.8-.3-3.4z" />
+                  </svg>
+                  <span>Compartir por WhatsApp</span>
+                </button>
+              </div>
+
+              <div class="cta-footer" data-interactive>
+                <button class="btn-restart" type="button" data-go="0">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                  Volver al inicio
+                </button>
+                <span class="faro-signature">by FerchoLabs</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Aviso flotante de estado accesible (copiado, recordatorio) -->
+      <div class="story-toast" id="story-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- Botón siguiente (solo escritorio) -->
+    <button
+      id="desk-next"
+      class="desk-nav-btn next"
+      type="button"
+      aria-label="Siguiente diapositiva"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

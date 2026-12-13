@@ -1,0 +1,538 @@
+/* ==========================================================================
+   CONFIGURACIÓN RÁPIDA DE FARO STORIES
+   Edita estos valores antes de subir a GitHub Pages.
+   ========================================================================== */
+const FARO_CONFIG = {
+  // Enlace oficial de Faro en Microsoft Store.
+  storeUrl: "https://apps.microsoft.com/detail/9P4DD78ZZ1D3?hl=es&gl=EC&ocid=pdpshare",
+
+  // Mensaje que se precarga al compartir por WhatsApp
+  shareMessage:
+    "Mira Faro, una isla dinámica de productividad para Windows 10 y 11 (OCR local, traducción, grabación y compañeros animados):",
+
+  // Opcional: coloca aquí tus capturas o GIFs reales en assets/demos/
+  // Si dejas "" (vacío), se mostrará la simulación interactiva integrada.
+  demos: {
+    ocr: "",        // Ej: "assets/demos/ocr.gif"
+    traduccion: "", // Ej: "assets/demos/traduccion.gif"
+    grabar: ""      // Ej: "assets/demos/grabar.gif"
+  }
+};
+
+/* ==========================================================================
+   DATOS DE COMPAÑEROS ANIMADOS (Edición Microsoft Store)
+   ========================================================================== */
+const COMPANIONS = {
+  farito: {
+    name: "Farito",
+    role: "Guardián original",
+    img: "assets/mascotas/farito.png",
+    accent: "#ffd580",
+    status: "Farito · En reposo activo",
+    bubble: "Iluminando tu jornada sin estorbar.",
+    greetBubble: "¡Listo! Marca el rumbo de tu próximo bloque.",
+    desc: "Proyecta un haz cálido desde la isla y celebra cada descanso o tarea completada."
+  },
+  shiro: {
+    name: "Shiro",
+    role: "Gato shinobi",
+    img: "assets/mascotas/shiro.png",
+    accent: "#ff6b6b",
+    status: "Shiro · Sigilo en la isla",
+    bubble: "Baja en cuerda ninja cuando terminas un Pomodoro.",
+    greetBubble: "¡Shhh! Aparecí justo a tiempo para saludarte.",
+    desc: "Gato ninja blanco de ojos esmeralda que desciende en cuerda o planea con sombrilla."
+  },
+  capi: {
+    name: "Capi",
+    role: "Shiba aviador",
+    img: "assets/mascotas/capi.png",
+    accent: "#60a5fa",
+    status: "Capi · Listo para despegar",
+    bubble: "Gafas puestas y avioncito de papel preparado.",
+    greetBubble: "¡Guau! Despegando a toda productividad.",
+    desc: "Cachorro Shiba con gafas doradas que vuela en avioncito de papel o baja en bufanda."
+  },
+  "bit-0": {
+    name: "Bit-0",
+    role: "Robot CRT retro",
+    img: "assets/mascotas/bit-0.png",
+    accent: "#38bdf8",
+    status: "Bit-0 · Señal LED estable",
+    bubble: "Ojos turquesa siguiendo tu foco de trabajo.",
+    greetBubble: "BEEP-BOOP: ¡Sistema optimizado y saludando!",
+    desc: "Robot retro con pantalla CRT, cable en espiral y propulsores jetpack para tus metas."
+  },
+  coral: {
+    name: "Coral",
+    role: "Ajolote marino",
+    img: "assets/mascotas/coral.png",
+    accent: "#f472b6",
+    status: "Coral · Flotando en calma",
+    bubble: "Recuerda tomar agua entre cada bloque de trabajo.",
+    greetBubble: "¡Glu-glu! Un respiro fresco te mantiene enfocado.",
+    desc: "Ajolote marino con branquias fucsia que flota en burbujas y te recuerda hidratarte."
+  }
+};
+
+/* ==========================================================================
+   MOTOR DE NAVEGACIÓN ESTILO WEB STORIES
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const slidesTrack = document.getElementById("slides-track");
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const progressSegs = Array.from(document.querySelectorAll(".progress-seg"));
+  const slideCounter = document.getElementById("slide-counter");
+  const deskPrev = document.getElementById("desk-prev");
+  const deskNext = document.getElementById("desk-next");
+  const storyViewport = document.getElementById("story-viewport");
+  const toastEl = document.getElementById("story-toast");
+
+  const TOTAL_SLIDES = slides.length;
+  let currentSlide = 0;
+  let toastTimer = null;
+  let suppressNextClick = false;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2800);
+  }
+
+  function goToSlide(index) {
+    const nextIndex = Math.max(0, Math.min(TOTAL_SLIDES - 1, index));
+    if (nextIndex === currentSlide && slides[nextIndex].classList.contains("is-active")) {
+      return;
+    }
+
+    currentSlide = nextIndex;
+    slidesTrack.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+
+    slides.forEach((slide, i) => {
+      const isActive = i === currentSlide;
+      slide.classList.toggle("is-active", isActive);
+      slide.setAttribute("aria-hidden", String(!isActive));
+    });
+
+    progressSegs.forEach((seg, i) => {
+      seg.classList.toggle("is-done", i < currentSlide);
+      seg.classList.toggle("is-active", i === currentSlide);
+      if (i === currentSlide) {
+        seg.setAttribute("aria-current", "step");
+      } else {
+        seg.removeAttribute("aria-current");
+      }
+    });
+
+    if (slideCounter) {
+      slideCounter.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+    }
+
+    if (deskPrev) deskPrev.disabled = currentSlide === 0;
+    if (deskNext) deskNext.disabled = currentSlide === TOTAL_SLIDES - 1;
+  }
+
+  // Botones de progreso superior y accesos directos [data-go] / [data-next]
+  document.querySelectorAll("[data-go]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = Number(btn.getAttribute("data-go"));
+      if (!Number.isNaN(target)) goToSlide(target);
+    });
+  });
+
+  document.querySelectorAll("[data-next]").forEach((btn) => {
+    btn.addEventListener("click", () => goToSlide(currentSlide + 1));
+  });
+
+  if (deskPrev) deskPrev.addEventListener("click", () => goToSlide(currentSlide - 1));
+  if (deskNext) deskNext.addEventListener("click", () => goToSlide(currentSlide + 1));
+
+  // Gestos táctiles (swipe izquierda/derecha)
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isTrackingTouch = false;
+
+  storyViewport.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      isTrackingTouch = true;
+    },
+    { passive: true }
+  );
+
+  storyViewport.addEventListener(
+    "touchend",
+    (e) => {
+      if (!isTrackingTouch || e.changedTouches.length === 0) return;
+      isTrackingTouch = false;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        suppressNextClick = true;
+        window.setTimeout(() => {
+          suppressNextClick = false;
+        }, 320);
+        if (dx < 0) {
+          goToSlide(currentSlide + 1);
+        } else {
+          goToSlide(currentSlide - 1);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  // Clics en los bordes izquierdo/derecho sin interferir con controles interactivos
+  storyViewport.addEventListener("click", (e) => {
+    if (suppressNextClick) return;
+    if (e.target.closest("[data-interactive], button, a, input, [role='tab'], [role='radio']")) {
+      return;
+    }
+
+    const rect = storyViewport.getBoundingClientRect();
+    const xRatio = (e.clientX - rect.left) / rect.width;
+
+    if (xRatio <= 0.24) {
+      goToSlide(currentSlide - 1);
+    } else if (xRatio >= 0.76) {
+      goToSlide(currentSlide + 1);
+    }
+  });
+
+  // Navegación por teclado
+  document.addEventListener("keydown", (e) => {
+    const tag = document.activeElement?.tagName;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      goToSlide(currentSlide - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      goToSlide(TOTAL_SLIDES - 1);
+    } else if (e.key === " " && tag !== "BUTTON" && tag !== "A") {
+      e.preventDefault();
+      goToSlide(currentSlide + 1);
+    } else if (/^[1-5]$/.test(e.key)) {
+      goToSlide(Number(e.key) - 1);
+    }
+  });
+
+  /* ========================================================================
+     SLIDE 1: SIMULACIÓN INTERACTIVA DE LA ISLA DINÁMICA
+     ======================================================================== */
+  const heroIsland = document.getElementById("hero-island");
+  const islandToggle = document.getElementById("island-toggle");
+  const islandDrawer = document.getElementById("island-drawer");
+  const heroPlayBtn = document.getElementById("hero-play-btn");
+  const heroEq = document.getElementById("hero-eq");
+  let userToggledIsland = false;
+
+  function setIslandExpanded(expanded) {
+    if (!heroIsland || !islandToggle || !islandDrawer) return;
+    heroIsland.classList.toggle("is-expanded", expanded);
+    islandToggle.setAttribute("aria-expanded", String(expanded));
+    islandDrawer.setAttribute("aria-hidden", String(!expanded));
+    const sub = islandToggle.querySelector(".island-sub");
+    if (sub) {
+      sub.textContent = expanded ? "Toca para contraer" : "Toca para expandir la isla";
+    }
+  }
+
+  if (islandToggle) {
+    islandToggle.addEventListener("click", () => {
+      userToggledIsland = true;
+      const expanded = heroIsland.classList.contains("is-expanded");
+      setIslandExpanded(!expanded);
+    });
+  }
+
+  if (heroPlayBtn && heroEq) {
+    heroPlayBtn.addEventListener("click", () => {
+      const isPlaying = heroPlayBtn.getAttribute("aria-pressed") === "true";
+      const nextPlaying = !isPlaying;
+      heroPlayBtn.setAttribute("aria-pressed", String(nextPlaying));
+      heroEq.classList.toggle("is-paused", !nextPlaying);
+    });
+  }
+
+  // Expansión automática inicial para mostrar la isla cobrando vida al abrir
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    window.setTimeout(() => {
+      if (!userToggledIsland && currentSlide === 0) {
+        setIslandExpanded(true);
+      }
+    }, 950);
+  }
+
+  /* ========================================================================
+     SLIDE 2: FUNCIONES CLAVE INTERACTIVAS + SOPORTE PARA GIFs REALES
+     ======================================================================== */
+  const featureTabs = Array.from(document.querySelectorAll(".feature-tab"));
+  const featurePanels = Array.from(document.querySelectorAll(".feature-panel"));
+
+  // Si el usuario configuró GIFs/capturas reales en FARO_CONFIG.demos, los inyecta en el panel
+  Object.entries(FARO_CONFIG.demos).forEach(([key, mediaPath]) => {
+    if (!mediaPath || typeof mediaPath !== "string") return;
+    const panel = document.querySelector(`.feature-panel[data-demo-slot="${key}"]`);
+    const demoWindow = panel?.querySelector(".demo-window");
+    if (!panel || !demoWindow) return;
+
+    const img = document.createElement("img");
+    img.src = mediaPath;
+    img.alt = `Demostración real de ${key} en Faro`;
+    img.className = "demo-custom-media";
+    demoWindow.replaceWith(img);
+  });
+
+  featureTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetFeature = tab.getAttribute("data-feature");
+      featureTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      featurePanels.forEach((panel) => {
+        const match = panel.id === `panel-${targetFeature}`;
+        panel.classList.toggle("is-active", match);
+        panel.hidden = !match;
+      });
+    });
+  });
+
+  // Mini acción OCR: copiar texto extraído
+  const btnOcrCopy = document.getElementById("btn-demo-ocr-copy");
+  const ocrExtracted = document.getElementById("ocr-extracted");
+  if (btnOcrCopy && ocrExtracted) {
+    btnOcrCopy.addEventListener("click", async () => {
+      await copyTextSafe(ocrExtracted.textContent || "Factura #0421 · Total: $148.00");
+      btnOcrCopy.textContent = "Copiado";
+      btnOcrCopy.classList.add("is-done");
+      window.setTimeout(() => {
+        btnOcrCopy.textContent = "Copiar";
+        btnOcrCopy.classList.remove("is-done");
+      }, 1800);
+    });
+  }
+
+  // Mini acción Traducción: alternar ES <-> EN
+  const btnDemoSwap = document.getElementById("btn-demo-swap");
+  const trLangLabel = document.getElementById("tr-lang-label");
+  const trSource = document.getElementById("tr-source-text");
+  const trTarget = document.getElementById("tr-target-text");
+  let isEsToEn = true;
+
+  if (btnDemoSwap && trLangLabel && trSource && trTarget) {
+    btnDemoSwap.addEventListener("click", () => {
+      isEsToEn = !isEsToEn;
+      if (isEsToEn) {
+        trLangLabel.textContent = "Español → Inglés";
+        trSource.textContent = "Recorta cualquier texto en pantalla y tradúcelo directo en tu equipo.";
+        trTarget.textContent = "Crop any text on screen and translate it directly on your PC.";
+      } else {
+        trLangLabel.textContent = "Inglés → Español";
+        trSource.textContent = "Crop any text on screen and translate it directly on your PC.";
+        trTarget.textContent = "Recorta cualquier texto en pantalla y tradúcelo directo en tu equipo.";
+      }
+    });
+  }
+
+  // Mini acción Grabación: alternar herramientas HUD (Láser / Foco / Dibujar)
+  const recPreview = document.getElementById("rec-preview");
+  const hudTools = Array.from(document.querySelectorAll(".hud-tool"));
+  const recTimer = document.getElementById("rec-timer");
+  let recSeconds = 14;
+
+  hudTools.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-hud");
+      hudTools.forEach((b) => b.classList.toggle("is-active", b === btn));
+      if (recPreview && mode) {
+        recPreview.classList.remove("is-laser", "is-foco", "is-dibujar");
+        recPreview.classList.add(`is-${mode}`);
+      }
+    });
+  });
+
+  if (recTimer) {
+    window.setInterval(() => {
+      if (currentSlide === 1 && !document.getElementById("panel-grabar")?.hidden) {
+        recSeconds = (recSeconds + 1) % 60;
+        recTimer.textContent = `00:${String(recSeconds).padStart(2, "0")}`;
+      }
+    }, 1000);
+  }
+
+  /* ========================================================================
+     SLIDE 3: COMPAÑEROS ANIMADOS INTERACTIVOS
+     ======================================================================== */
+  const companionStage = document.getElementById("companion-stage");
+  const companionImg = document.getElementById("companion-img");
+  const companionBubble = document.getElementById("companion-bubble");
+  const companionPillStatus = document.getElementById("companion-pill-status");
+  const companionName = document.getElementById("companion-name");
+  const companionRole = document.getElementById("companion-role");
+  const companionDesc = document.getElementById("companion-desc");
+  const companionChips = Array.from(document.querySelectorAll(".companion-chip"));
+  const companionSpriteBtn = document.getElementById("companion-sprite-btn");
+  const btnGreet = document.getElementById("btn-greet");
+  let activePetKey = "farito";
+
+  function triggerGreeting() {
+    const pet = COMPANIONS[activePetKey];
+    if (!pet || !companionSpriteBtn) return;
+
+    companionSpriteBtn.classList.remove("is-greeting");
+    void companionSpriteBtn.offsetWidth;
+    companionSpriteBtn.classList.add("is-greeting");
+
+    if (companionBubble) {
+      companionBubble.textContent = pet.greetBubble;
+    }
+  }
+
+  function selectCompanion(key) {
+    const pet = COMPANIONS[key];
+    if (!pet) return;
+    activePetKey = key;
+
+    document.documentElement.style.setProperty("--pet-accent", pet.accent);
+    if (companionImg) {
+      companionImg.src = pet.img;
+      companionImg.alt = pet.name;
+    }
+    if (companionBubble) companionBubble.textContent = pet.bubble;
+    if (companionPillStatus) companionPillStatus.textContent = pet.status;
+    if (companionName) companionName.textContent = pet.name;
+    if (companionRole) companionRole.textContent = pet.role;
+    if (companionDesc) companionDesc.textContent = pet.desc;
+    if (companionStage) companionStage.style.borderColor = `${pet.accent}55`;
+
+    companionChips.forEach((chip) => {
+      const match = chip.getAttribute("data-pet") === key;
+      chip.classList.toggle("is-active", match);
+      chip.setAttribute("aria-checked", String(match));
+    });
+  }
+
+  companionChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const petKey = chip.getAttribute("data-pet");
+      if (petKey) selectCompanion(petKey);
+    });
+  });
+
+  if (companionSpriteBtn) companionSpriteBtn.addEventListener("click", triggerGreeting);
+  if (btnGreet) btnGreet.addEventListener("click", triggerGreeting);
+
+  /* ========================================================================
+     SLIDE 5: CTAs INTELIGENTES (STORE, COPIAR PARA PC, COMPARTIR WHATSAPP)
+     ======================================================================== */
+  const btnStore = document.getElementById("btn-store");
+  const btnCopyPc = document.getElementById("btn-copy-pc");
+  const copyPcLabel = document.getElementById("copy-pc-label");
+  const btnShareWa = document.getElementById("btn-share-wa");
+
+  const PLACEHOLDER_TOKEN = "[PEGA_AQUI_TU_LINK_DE_LA_STORE]";
+  const hasRealStoreUrl =
+    typeof FARO_CONFIG.storeUrl === "string" &&
+    FARO_CONFIG.storeUrl.startsWith("http") &&
+    !FARO_CONFIG.storeUrl.includes(PLACEHOLDER_TOKEN);
+
+  if (btnStore && hasRealStoreUrl) {
+    btnStore.href = FARO_CONFIG.storeUrl;
+  }
+
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fallback abajo
+      }
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function getBestLinkForPc() {
+    if (btnStore) {
+      const hrefAttr = btnStore.getAttribute("href") || "";
+      if (hrefAttr.startsWith("http")) {
+        return hrefAttr;
+      }
+    }
+    if (hasRealStoreUrl) return FARO_CONFIG.storeUrl;
+    return window.location.href;
+  }
+
+  if (btnCopyPc && copyPcLabel) {
+    btnCopyPc.addEventListener("click", async () => {
+      const urlToCopy = getBestLinkForPc();
+      const copied = await copyTextSafe(urlToCopy);
+      if (copied) {
+        btnCopyPc.classList.add("is-copied");
+        copyPcLabel.textContent = "Copiado";
+        showToast("Enlace copiado. Pégalo en tu PC para descargar Faro.");
+        window.setTimeout(() => {
+          btnCopyPc.classList.remove("is-copied");
+          copyPcLabel.textContent = "Copiar enlace para abrir en mi PC";
+        }, 2800);
+      } else {
+        showToast("No se pudo copiar automáticamente. Usa el botón de Microsoft Store.");
+      }
+    });
+  }
+
+  if (btnShareWa) {
+    btnShareWa.addEventListener("click", async () => {
+      const shareUrl = window.location.href;
+      const text = `${FARO_CONFIG.shareMessage} ${shareUrl}`.trim();
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Faro — Isla dinámica para Windows 10 y 11",
+            text: FARO_CONFIG.shareMessage,
+            url: shareUrl
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          // Si falla la API nativa, continuamos al enlace wa.me
+        }
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+  }
+});
